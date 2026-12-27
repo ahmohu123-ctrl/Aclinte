@@ -19,11 +19,29 @@ A Minecraft launcher that sets the game up for you: one button, and the performa
 
 Windows: download the installer from [Releases](https://github.com/ahmohu123-ctrl/Aclinte/releases/latest) and run it. It installs for your user only, so it does not need an administrator password.
 
-The builds are not code signed yet, so Windows shows "Windows protected your PC" the first time. Choose **More info**, then **Run anyway**. Signing is being arranged; until then that warning is expected.
-
-Code signing for Windows builds is being arranged through [SignPath Foundation](https://signpath.org/).
+The builds are not code signed yet, so Windows shows "Windows protected your PC" the first time. Choose **More info**, then **Run anyway**. Signing is being arranged through SignPath Foundation - the [code signing policy](#code-signing-policy) is below.
 
 What the launcher does with your information is on [PRIVACY.md](PRIVACY.md).
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+AClinte has one maintainer, so one person holds all three roles today. This says so rather
+than describing a team that does not exist yet:
+
+- **Author** - writes and commits the code: AHMED Mohamed ([@ahmohu123-ctrl](https://github.com/ahmohu123-ctrl)).
+- **Reviewer** - reviews changes before they are merged: the same person, because there is
+  nobody else; a second reviewer joins before anyone else is given commit access.
+- **Approver** - approves a build for signing: the same person.
+
+Windows builds are signed only from the workflow in this repository, from a tagged commit,
+never from a binary built elsewhere.
+
+The application to SignPath Foundation is in and undecided. This section describes
+the policy we follow, not a certificate we hold.
+
+Privacy policy: [PRIVACY.md](PRIVACY.md).
 
 ## Status
 
@@ -31,4 +49,4 @@ Early. The first run, the performance setup and the crash assistant are the part
 
 ---
 
-AClinte is a fork of [OneLauncher](https://github.com/Polyfrost/OneLauncher) by Polyfrost, used under the [GPL-3.0 licence](LICENSE), and its source stays public here.
+AClinte is a fork of [OneLauncher](https://github.com/Polyfrost/OneLauncher) by Polyfrost. The launcher is their code, not ours: it is used under the [GPL-3.0 licence](LICENSE), it stays under that licence, and the source stays public here. What AClinte adds is its own first run, its own curated mod list, its own crash assistant and its own branding.
