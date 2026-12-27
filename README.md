@@ -21,6 +21,10 @@ Windows: download the installer from [Releases](https://github.com/ahmohu123-ctr
 
 The builds are not code signed yet, so Windows shows "Windows protected your PC" the first time. Choose **More info**, then **Run anyway**. Signing is being arranged; until then that warning is expected.
 
+Code signing for Windows builds is provided by [SignPath Foundation](https://signpath.org/).
+
+What the launcher does with your information is on [PRIVACY.md](PRIVACY.md).
+
 ## Status
 
 Early. The first run, the performance setup and the crash assistant are the parts that exist; Focus Mode, Arabic and the rest are still being built.
