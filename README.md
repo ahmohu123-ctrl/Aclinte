@@ -1,120 +1,30 @@
----
-
-## AClinte
-
-AClinte is a fork of [OneLauncher](https://github.com/Polyfrost/OneLauncher) by Polyfrost,
-renamed and rebranded. The launcher itself - its screens, its layout, its behaviour - is
-Polyfrost's work, and their copyright notices stay in the source. The name, the icon and
-AClinte's own artwork are ours.
-
-Both projects are GPL-3.0. AClinte's source stays public, and anyone who receives a build
-can get the source it was made from at https://github.com/ahmohu123-ctrl/AClinte.
-
 <div align="center">
 
-<img src=".github/media/RepoBanner.png" alt="Repository Banner" />
+<img src="docs/banner.png" alt="AClinte" width="100%" />
 
-# AClinte  |  AClinte
-The monorepo containing the code for AClinte, AClinte, and their core backend.
+# AClinte
 
-AClinte is a Minecraft client featuring fully 100% open-source components, offering many packaged and pre-configured mods in one click.
+A Minecraft launcher that sets the game up for you: one button, and the performance mods that fit your machine.
 
 </div>
 
-## Installing
+## What it does
 
-You can install the latest release of AClinte from our website: [https://polyfrost.org/projects/oneclient](https://polyfrost.org/projects/oneclient)
-as well as our [GitHub releases](https://github.com/Polyfrost/AClinte/releases/latest).
+- **It decides.** The first run picks the newest Minecraft version with Fabric, installs a short list of performance mods chosen for your graphics card, and puts one Play button in front of you. You are not asked to choose mods, Java flags or memory settings.
+- **It brings your worlds.** If there is a `.minecraft` folder with worlds in it, the first run offers to copy them in, and names the world it found. Your own folder is left exactly as it is.
+- **It says what it did.** Every jar that goes into your game is listed in [docs/performance-set.md](docs/performance-set.md) with one line saying why it is there. A graphics card below the line the fast renderer needs gets a smaller set, and the launcher says so rather than pretending.
+- **It explains a crash.** When a game dies, the launcher reads the crash, names the mod involved and offers the fix as a button, not as a stack trace.
 
-| Windows (x86_64 & ARM64) | macOS (Intel & Apple Silicon) | Linux (x86_64)                                          |
-|--------------------------|-------------------------------|---------------------------------------------------------|
-| Installer 🔄      | DMG 🔄                        | AppImage 🔄                                             |
-|                  | App Bundle 🔄                 | DEB                                                     |
-|                  |                               | RPM                                                     |
-|                  |                               | *[RPM (COPR)](https://copr.fedorainfracloud.org/coprs/polyfrost/AClinte/) 🔄 |
-|                  |                               | [AUR](https://aur.archlinux.org/packages/oneclient-bin)|
-|                  |                               | Flatpak|
+## Install
 
-> 🔄 = Has support for autoupdating built-in
+Windows: download the installer from [Releases](https://github.com/ahmohu123-ctrl/Aclinte/releases/latest) and run it. It installs for your user only, so it does not need an administrator password.
 
-<details>
+The builds are not code signed yet, so Windows shows "Windows protected your PC" the first time. Choose **More info**, then **Run anyway**. Signing is being arranged; until then that warning is expected.
 
-<summary><h3>Flatpak Installation</h3></summary>
+## Status
 
-On most big distros, you can just double-click the .flatpak file to install it. You can also:
-1. First, navigate to the folder the .flatpak was downloaded in: (e.g. Downloads)
-```
-cd Downloads
-```
-2. You can then install the package: (change filename with the one you downloaded)
-```
-flatpak install ./AClinte_2.11.0_linux_x86_64.flatpak 
-```
-</details>
-<details>
+Early. The first run, the performance setup and the crash assistant are the parts that exist; Focus Mode, Arabic and the rest are still being built.
 
-<summary><h3>COPR Installation</h3></summary>
+---
 
-On supported distributions (RHEL, Fedora, etc.), you can make use of the Fedora COPR instead of using the AppImage or manually installing the RPM file.
-1. First, you have to enable the repository:
-```
-sudo dnf copr enable polyfrost/AClinte
-```
-2. You can then install the package:
-```
-sudo dnf install oneclient-bin
-```
-
-</details>
-
-## Contributing
-
-We welcome contributions! Please read our [contributing guidelines](CONTRIBUTING.md) before getting started.
-
-
-### Requirements
-
-The project targets **Rust 1.97** or later. You can install Rust via [rustup](https://rustup.rs/).
-
-
-### Building & Running
-
-```sh
-# Run the app
-cargo run -p oneclient_app
-
-# Build a release binary
-cargo build -p oneclient_app --release
-```
-
-
-### Packaging / Releasing
-
-Installers are produced with [**cargo-packager**](https://github.com/crabnebula-dev/cargo-packager)
-(the standalone bundler spun out of the Tauri bundler). Config lives in
-[`packages/oneclient_app/Cargo.toml`](./packages/oneclient_app/Cargo.toml) under
-`[package.metadata.packager]`.
-
-```sh
-cargo install cargo-packager --locked
-
-# Build the binary, then bundle it for the current OS:
-cargo build --release -p oneclient_app
-cargo packager --release -p oneclient_app --formats <targets>
-#   Windows: nsis      macOS: app,dmg      Linux: deb,appimage
-```
-
-
-### Versioning
-
-The workspace shares a single version, defined in the root [`Cargo.toml`](./Cargo.toml) under `[workspace.package]`.
-
-Versions and release notes come from [Knope](https://knope.tech) change files in [`.changeset/`](./.changeset).
-Add one per user-facing change with `knope document-change` (installed via `cargo install knope`). The
-`AClinte Release Build` workflow consumes them, bumps the version, writes [`CHANGELOG.md`](./CHANGELOG.md),
-and uses the new entry as the GitHub release body, which is what the launcher's changelog page shows.
-
-
-## Code signing
-
-This program uses free code signing provided by [SignPath.io](https://signpath.io?utm_source=foundation&utm_medium=github&utm_campaign=0install), and a certificate by the [SignPath Foundation](https://signpath.org?utm_source=foundation&utm_medium=github&utm_campaign=0install). We thank them very much to their contributions to OSS software!
+AClinte is a fork of [OneLauncher](https://github.com/Polyfrost/OneLauncher) by Polyfrost, used under the [GPL-3.0 licence](LICENSE), and its source stays public here.
